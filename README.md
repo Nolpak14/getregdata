@@ -115,6 +115,8 @@ More examples: [examples/python/](examples/python/) | [examples/javascript/](exa
 
 Skills that let Claude Code (and Copilot, Cline, Cursor, Codex) interact with every actor - plus free public-API lookups that need no Apify token.
 
+Also listed in the [Telon Legal Skills and Plugins Directory](https://telonlabs.com/skills-directory/).
+
 **Workflow skills** (the compliance/research frameworks, backed by the paid actors):
 
 | Skill | Use Case |
