@@ -1,6 +1,6 @@
 ---
 name: regdata-lead-gen
-description: "Build B2B prospect lists from official government registries - KRS board members and REGON/premises data (Poland), WKO business directory (Austria, phone/email/website), Spain company directory and BORME new incorporations, Societe.com (France directors and financials), Belgium KBO/BCE, Italy Registro Imprese plus PEC certified email, US company records in 46 states + DC, California SoS entities, Illinois new LLC and corporation filings, US county-clerk lis pendens and probate records for real-estate leads, and filed annual accounts (CZ, NO, DK, EE) to qualify prospects by revenue. Use when the user needs officer names, B2B prospect lists, company contacts, new-incorporation monitoring or pre-foreclosure leads across Poland, Austria, Spain, France, Belgium, Italy or the US."
+description: "Build B2B prospect lists from official government registries - KRS board members and REGON/premises data (Poland), WKO business directory (Austria, phone/email/website), Spain company directory and BORME new incorporations, Societe.com (France directors and financials), Belgium KBO/BCE, Italy Registro Imprese plus PEC certified email, US company records in 46 states + DC, California SoS entities, Illinois new LLC and corporation filings, Florida new filings by county, US county-clerk lis pendens and probate records for real-estate leads, and filed annual accounts (CZ, NO, DK, EE) to qualify prospects by revenue. Use when the user needs officer names, B2B prospect lists, company contacts, new-incorporation monitoring or pre-foreclosure leads across Poland, Austria, Spain, France, Belgium, Italy or the US."
 metadata:
   version: 2.0.0
   author: regdata
@@ -327,6 +327,7 @@ If not set:
 | Enrich a US list: type, formation date, agent, officers (46 states + DC) | US Business Entity Search | `regdata/us-business-entity-search` | $0.0045 full / $0.0019 basic |
 | Business Entity (US-CA) | California SoS | `regdata/california-sos-business-scraper` | $0.014 |
 | New LLCs and corporations (US-IL) | Illinois SoS | `regdata/illinois-sos-business-search` (`mode: "newFilings"`) | $0.014 |
+| New businesses by county (US-FL) | Florida New Business Filings | `regdata/florida-new-business-filings` (`{"counties": ["Miami-Dade"], "newFormationsOnly": true}`) | $0.004 |
 | Pre-foreclosure and probate leads (US counties) | County Clerk Records | `regdata/us-county-recorded-documents` | $0.005 |
 | Revenue qualification (CZ / NO / DK / EE) | Annual Accounts | `regdata/czech-annual-accounts`, `regdata/norway-annual-accounts`, `regdata/denmark-annual-accounts`, `regdata/estonia-annual-accounts` | $0.02-0.03/statement |
 
