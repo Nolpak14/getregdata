@@ -1,6 +1,6 @@
 ---
 name: regdata-kyc-aml
-description: "KYC/AML and KYB (Know Your Business) entity verification across official registries: one-call Poland KYB verdict, beneficial owners (Poland CRBR, Slovakia RPVS), financial licences (Poland KNF), board members (Poland KRS), company profiles (Germany Handelsregister, Italy Registro Imprese, Belgium KBO, France Societe.com, Spain, Austria WKO, Cyprus, Ireland, Portugal, Nigeria, Colombia, California and Illinois SoS, UAE ADGM), PEP screening (Poland Sejm, Slovakia RPVS flag) and cross-border adverse-media checks. Use for KYB checks, counterparty verification and onboarding, or when the user mentions CRBR, KNF, KRS, RPVS, Handelsregister, KBO, DRCOR, CRO, CAC, RUES, adverse media, PEP screening or beneficial owners, or needs to verify a company in one of these jurisdictions against official government registries."
+description: "KYC/AML and KYB (Know Your Business) entity verification across official registries: one-call Poland KYB verdict, beneficial owners (Poland CRBR, Slovakia RPVS), financial licences (Poland KNF), board members (Poland KRS), company profiles (Germany Handelsregister, Italy Registro Imprese, Belgium KBO, France Societe.com, Spain, Austria WKO, Cyprus, Ireland, Portugal, Nigeria, Colombia, US Secretary of State records in 46 states + DC, California and Illinois SoS, UAE ADGM), PEP screening (Poland Sejm, Slovakia RPVS flag) and cross-border adverse-media checks. Use for KYB checks, counterparty verification and onboarding, or when the user mentions CRBR, KNF, KRS, RPVS, Handelsregister, KBO, DRCOR, CRO, CAC, RUES, adverse media, PEP screening or beneficial owners, or needs to verify a company in one of these jurisdictions against official government registries."
 metadata:
   version: 2.0.0
   author: regdata
@@ -320,6 +320,9 @@ Beneficial ownership, licensing & company identity by jurisdiction:
 | Company Register (NG) | `regdata/nigeria-cac-company-scraper` | `{"registrationNumbers": ["RC 71242"]}` | $0.015/search |
 | Company Register (CO) | `regdata/colombia-rues-company-scraper` | `{"nits": ["890903938"]}` | $0.02/search |
 | Business Entity (US-IL) | `regdata/illinois-sos-business-search` | `{"mode": "search", "searchQueries": ["Company Name"]}` | $0.014 |
+| Business Entity (US, 46 states + DC) | `regdata/us-business-entity-search` | `{"companyNames": ["Acme Holdings"], "states": ["DE", "NY", "TX"]}` or `{"entityNumbers": ["NY:28021"]}` | $0.0045 full record; premium states $0.008 + $0.005/search |
+
+**US Business Entity Search - not answered is not "not found":** the run's `RUN_SUMMARY` lists the states that answered and each name a state did not answer (`perState[].queriesNotAnswered`). Treat an unanswered state or name as unchecked and re-run it; never report it as "not registered". New York, Oregon, Pennsylvania and Iowa list active entities only, so a dissolved company is simply absent there. California, Indiana, Missouri and Nebraska are not covered (use `regdata/california-sos-business-scraper` for California).
 
 **California SoS - the 500-match ceiling:** the California registry returns **at most 500 matches** for a search term. A result list that hits the ceiling is reported as **INCOMPLETE** - the entity you want may exist and simply not be in the 500 rows you got back. Do not conclude "not registered in California" from a ceilinged list; narrow the search term (full registered name, or search by entity number) and re-run.
 

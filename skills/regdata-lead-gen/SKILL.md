@@ -1,6 +1,6 @@
 ---
 name: regdata-lead-gen
-description: "Build B2B prospect lists from official government registries - KRS board members and REGON/premises data (Poland), WKO business directory (Austria, phone/email/website), Spain company directory and BORME new incorporations, Societe.com (France directors and financials), Belgium KBO/BCE, Italy Registro Imprese plus PEC certified email, California SoS entities, Illinois new LLC and corporation filings, US county-clerk lis pendens and probate records for real-estate leads, and filed annual accounts (CZ, NO, DK, EE) to qualify prospects by revenue. Use when the user needs officer names, B2B prospect lists, company contacts, new-incorporation monitoring or pre-foreclosure leads across Poland, Austria, Spain, France, Belgium, Italy or the US."
+description: "Build B2B prospect lists from official government registries - KRS board members and REGON/premises data (Poland), WKO business directory (Austria, phone/email/website), Spain company directory and BORME new incorporations, Societe.com (France directors and financials), Belgium KBO/BCE, Italy Registro Imprese plus PEC certified email, US company records in 46 states + DC, California SoS entities, Illinois new LLC and corporation filings, US county-clerk lis pendens and probate records for real-estate leads, and filed annual accounts (CZ, NO, DK, EE) to qualify prospects by revenue. Use when the user needs officer names, B2B prospect lists, company contacts, new-incorporation monitoring or pre-foreclosure leads across Poland, Austria, Spain, France, Belgium, Italy or the US."
 metadata:
   version: 2.0.0
   author: regdata
@@ -324,6 +324,7 @@ If not set:
 | Company + Directors (BE) | Belgium KBO | `regdata/belgium-kbo-company-scraper` | $0.008 |
 | Company + PEC (IT) | Italy Registro | `regdata/italy-registro-imprese-scraper` | $0.015 + $0.01/run |
 | Certified email (IT) | Italy PEC | `regdata/italy-pec-lookup` | $0.013 + $0.01/run |
+| Enrich a US list: type, formation date, agent, officers (46 states + DC) | US Business Entity Search | `regdata/us-business-entity-search` | $0.0045 full / $0.0019 basic |
 | Business Entity (US-CA) | California SoS | `regdata/california-sos-business-scraper` | $0.014 |
 | New LLCs and corporations (US-IL) | Illinois SoS | `regdata/illinois-sos-business-search` (`mode: "newFilings"`) | $0.014 |
 | Pre-foreclosure and probate leads (US counties) | County Clerk Records | `regdata/us-county-recorded-documents` | $0.005 |

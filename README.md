@@ -262,6 +262,7 @@ Per-result pricing is shown on each actor's Apify Store page - see [Pricing](#pr
 | [California SoS Business Scraper](https://getregdata.com/go/california-sos-business-scraper/github/) | California SoS | Business entity status and registered agent |
 | [California UCC Lien Search](https://getregdata.com/go/california-ucc-lien-scraper/github/) | California UCC | UCC liens - debtors and secured parties |
 | [Illinois SOS Business Search](https://getregdata.com/go/illinois-sos-business-search/github/) | Illinois SoS | LLCs and corporations by name or file number, plus new filings by date |
+| [US Business Entity Search](https://getregdata.com/go/us-business-entity-search/github/) | Secretaries of State, 46 states + DC | Companies by name or state entity number: status, type, formation date, agent, addresses, officers, with source and date on every record |
 | [County Clerk Records](https://getregdata.com/go/us-county-recorded-documents/github/) | County clerks | Lis pendens, liens, deeds and sheriff's deeds recorded in selected TX, OH, MI and other counties |
 
 ### UAE
