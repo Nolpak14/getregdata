@@ -5,7 +5,7 @@ An [MCP](https://modelcontextprotocol.io) server that gives any MCP-capable agen
 access to **official business-registry actors** for KYC/AML, credit-risk,
 due-diligence and B2B data across Poland, Germany, Italy, Spain, Austria, France,
 Belgium, the Netherlands, Czechia, Slovakia, Norway, Denmark, Estonia, Cyprus, Ireland, Portugal,
-Nigeria, Colombia, the US (46 states + DC Secretary of State records, California, Illinois, county clerks) and the UAE - plus a cross-border adverse-media screener.
+Nigeria, Colombia, the US (46 states + DC Secretary of State records, California, Illinois, Florida new filings, county clerks) and the UAE - plus a cross-border adverse-media screener.
 
 **Where it is strongest:** insolvency and restructuring proceedings from official gazettes in Poland, Germany, Austria, France, Spain and Czechia, and Central and Eastern European registers that global databases carry thinly - KRS financial statements, CRBR beneficial owners, Polish land and mortgage registers, Czech annual accounts and the Slovak UBO register.
 

@@ -1,4 +1,4 @@
-// Auto-generated from the live Apify fleet (deployed builds). 49 regdata actors.
+// Auto-generated from the live Apify fleet (deployed builds). 50 regdata actors.
 // Regenerate with: APIFY_TOKEN=... node scripts/gen-manifest.mjs
 // Generated 2026-11-30. Do not edit inputSchema by hand.
 export const ACTORS = [
@@ -693,6 +693,81 @@ export const ACTORS = [
           "title": "Only active entities",
           "description": "Keep only entities the state reports as active or in good standing.",
           "default": false
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  {
+    "slug": "florida-new-business-filings",
+    "tool": "regdata_florida_new_business_filings",
+    "title": "Florida New Business Filings - New LLCs by County (Sunbiz)",
+    "description": "List every new Florida LLC, corporation and limited partnership the Division of Corporations added on recent work days (latestFiles: 1 = newest day published, default; 5 = about a week) or in a date range (dateFrom/dateTo YYYY-MM-DD, from 2022-01-03, up to 31 days per run), filtered by counties (any of the 67 Florida county names, e.g. \"Miami-Dade\", \"Palm Beach\", \"St. Johns\"; an unknown name is rejected), cities, zipCodes (5 digits or a 3-4 digit prefix), entityTypes (llc, corporation, nonprofit, partnership, other), domesticOnly and newFormationsOnly (filed within 14 days of being added). One row per entity: entityNumber, name, entityType, status, formationDate, recordAddedDate, principal and mailing address, county (from the principal or mailing ZIP; about 4-5% have none), registeredAgent, up to six officers/managers with title and address, federalTaxId when filed. No e-mails or phones. Florida posts each work day the following night; an empty weekend or holiday is not an error. This is a new-filings feed - to look up one Florida company by name or document number use regdata_us_business_entity_search. No API key.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "latestFiles": {
+          "type": "integer",
+          "title": "Latest work days",
+          "description": "How many of the newest work days to read when no dates are given. 1 = the newest day the state has published, 5 = about a week. Florida publishes each work day's filings the following night.",
+          "default": 1
+        },
+        "dateFrom": {
+          "type": "string",
+          "title": "From date",
+          "description": "YYYY-MM-DD. The day the state added the entity to its record. Overrides 'Latest work days'. Data goes back to January 2022; one run covers up to 31 days."
+        },
+        "dateTo": {
+          "type": "string",
+          "title": "To date",
+          "description": "YYYY-MM-DD, inclusive. Empty = up to today."
+        },
+        "counties": {
+          "type": "array",
+          "title": "Counties",
+          "description": "Florida county names, e.g. Miami-Dade, Broward, Palm Beach, Hillsborough. Taken from the ZIP code of the principal address (the mailing address when the principal one has no Florida ZIP). A county Florida does not have is rejected, so a typo never returns an empty result."
+        },
+        "cities": {
+          "type": "array",
+          "title": "Cities",
+          "description": "City names as written in the principal or mailing address, e.g. Miami, Coral Gables."
+        },
+        "zipCodes": {
+          "type": "array",
+          "title": "ZIP codes or prefixes",
+          "description": "5-digit ZIPs or 3-4 digit prefixes, e.g. 33130 or 331. Matched on the principal or mailing address."
+        },
+        "entityTypes": {
+          "type": "array",
+          "title": "Entity types",
+          "description": "Empty = all types.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "domesticOnly": {
+          "type": "boolean",
+          "title": "Formed in Florida only",
+          "description": "Leave out companies formed in another state that registered to do business in Florida.",
+          "default": false
+        },
+        "newFormationsOnly": {
+          "type": "boolean",
+          "title": "New formations only",
+          "description": "Keep only entities filed at most 14 days before they were added to the record (delayed effective dates count as new). Drops late-processed paper filings and reinstated older entities.",
+          "default": false
+        },
+        "includeOfficers": {
+          "type": "boolean",
+          "title": "Include officers and managers",
+          "description": "Names, titles and addresses of up to six officers, managers or authorized members per entity. Turn off for company-level rows only. Same price either way.",
+          "default": true
+        },
+        "maxResults": {
+          "type": "integer",
+          "title": "Maximum results",
+          "description": "0 = no limit. You pay only for the entities delivered.",
+          "default": 0
         }
       },
       "additionalProperties": true
