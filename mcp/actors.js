@@ -1,6 +1,6 @@
-// Auto-generated from the live Apify fleet (deployed builds). 48 regdata actors.
+// Auto-generated from the live Apify fleet (deployed builds). 49 regdata actors.
 // Regenerate with: APIFY_TOKEN=... node scripts/gen-manifest.mjs
-// Generated 2026-11-19. Do not edit inputSchema by hand.
+// Generated 2026-11-30. Do not edit inputSchema by hand.
 export const ACTORS = [
   {
     "slug": "poland-kyb-check",
@@ -355,7 +355,7 @@ export const ACTORS = [
         "mode": {
           "type": "string",
           "title": "What to do",
-          "description": "<b>Search</b> looks up the names or entity numbers you list below. <b>New filings</b> delivers every newly approved California entity since the last run - schedule it daily and each run picks up where the previous one stopped. <b>Add addresses</b> takes the results of an earlier run and completes each record with its principal address, mailing address and the registered agent's address.",
+          "description": "<b>Search</b> looks up the names or entity numbers you list below. <b>New filings</b> delivers every newly approved California entity since the last run - schedule it daily and each run picks up where the previous one stopped. <b>Add addresses</b> takes the results of an earlier run and completes each record with its principal address, mailing address and the registered agent's address. For a new search, tick <b>Include addresses</b> below instead - one run does both.",
           "enum": [
             "search",
             "newFilings",
@@ -373,6 +373,95 @@ export const ACTORS = [
           "title": "Max results per query",
           "description": "Maximum number of entities to keep per query (default 50 to avoid surprise charges on broad searches). Set 0 for no limit (all matches, typically up to ~500 per search).",
           "default": 50
+        },
+        "includeAddresses": {
+          "type": "boolean",
+          "title": "Include addresses",
+          "description": "Search only. Adds <code>principalAddress</code>, <code>mailingAddress</code>, <code>agentType</code>, <code>agentName</code>, <code>agentAddress</code>, the four standings (SOS, FTB, Agent, VCFCF) and the Statement of Information due date to every record, in the same run. Same price per record. Slower: about 1-2 seconds per record. Run with 2 GB of memory. A record whose detail cannot be read is still delivered, without addresses.",
+          "default": false
+        },
+        "entityType": {
+          "type": "string",
+          "title": "Entity type",
+          "description": "Search only. Return only entities of this type. The values are the registry's own, the same text records carry in <code>entityType</code>. Leave empty for all types.",
+          "enum": [
+            "All Corporations including Cooperatives",
+            "All Limited Liability Companies",
+            "All Limited Partnerships",
+            "Agricultural Cooperative",
+            "Cannabis Cooperative Association",
+            "Corporation Sole",
+            "Foreign Name Registration",
+            "General Cooperative",
+            "Limited Liability Company - CA",
+            "Limited Liability Company - Out of State",
+            "Limited Partnership - CA",
+            "Limited Partnership - Out of State",
+            "Name Reservation",
+            "Nonprofit Corporation - CA - Mutual Benefit",
+            "Nonprofit Corporation - CA - Mutual Benefit - Common Interest Development Corporation",
+            "Nonprofit Corporation - CA - Mutual Benefit - Credit Union",
+            "Nonprofit Corporation - CA - Public Benefit",
+            "Nonprofit Corporation - CA - Public Benefit - Common Interest Development Corporation",
+            "Nonprofit Corporation - CA - Religious",
+            "Nonprofit Corporation - Out of State",
+            "Non-Registered Entity (including CA GPs)",
+            "Out of State Association",
+            "Statutory Corporation",
+            "Stock Corporation - CA - Benefit",
+            "Stock Corporation - CA - Close",
+            "Stock Corporation - CA - General",
+            "Stock Corporation - CA - Insurer",
+            "Stock Corporation - CA - Professional",
+            "Stock Corporation - CA - Social Purpose",
+            "Stock Corporation - Out of State - Insurer",
+            "Stock Corporation - Out of State - Professional",
+            "Stock Corporation - Out of State - Stock",
+            "Unincorporated Association",
+            "Unincorporated Common Interest Development",
+            "Unincorporated Nonprofit Association"
+          ]
+        },
+        "entityStatus": {
+          "type": "string",
+          "title": "Status",
+          "description": "Search only. Return only entities with this status (the same text records carry in <code>status</code>). Suspended and forfeited entities have lost the right to do business in California. Leave empty for any status.",
+          "enum": [
+            "Active",
+            "Active - Pending Future Effective Date",
+            "Active - Pending Future File Date",
+            "Active - Pending Merger",
+            "Active - Pending Termination",
+            "Consolidated Out",
+            "Converted Out",
+            "Forfeited - FTB",
+            "Forfeited - FTB/SOS",
+            "Forfeited - FTB/SOS/VCFCF",
+            "Forfeited - SOS",
+            "Forfeited - VCFCF",
+            "Inactive",
+            "Merged Out",
+            "Suspended - FTB",
+            "Suspended - FTB/SOS",
+            "Suspended - FTB/SOS/VCFCF",
+            "Suspended - SOS",
+            "Suspended - VCFCF",
+            "Terminated",
+            "Terminated - Court Order",
+            "Terminated - FTB Admin",
+            "Terminated - SOS Admin",
+            "Terminated - Term Expired"
+          ]
+        },
+        "filedFrom": {
+          "type": "string",
+          "title": "Filed on or after",
+          "description": "Search only. Initial filing date from (YYYY-MM-DD). The registry still needs a name to search for: combine a date range with a name term, e.g. \"Bakery\" filed in 2025."
+        },
+        "filedTo": {
+          "type": "string",
+          "title": "Filed on or before",
+          "description": "Search only. Initial filing date to (YYYY-MM-DD), inclusive."
         },
         "startEntityNumber": {
           "type": "string",
@@ -545,6 +634,65 @@ export const ACTORS = [
           "title": "Feed memory store name",
           "description": "New filings only. Key-value store in your Apify account that remembers what was delivered. Use a different name for each independent feed.",
           "default": "illinois-sos-search-state"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  {
+    "slug": "us-business-entity-search",
+    "tool": "regdata_us_business_entity_search",
+    "title": "US Business Entity Search - Secretary of State records in 46 states and DC",
+    "description": "Look a US company up by name (companyNames, up to 50) or state entity number (entityNumbers, up to 500; prefix the state to pin it, e.g. \"NY:28021\") in the official business registers of 46 states and DC - every state except California, Indiana, Missouri and Nebraska. One row per matched entity in the same shape for every state: state, entityNumber, name, entityType, entityGroup, status (the state's word) and statusGroup (active/inactive/unknown), formationDate, registeredAgent, principal and mailing addresses, officers where the state publishes them, and source with its name, URL, type and dataAsOf date. states takes 2-letter codes; omit it to search the states searched by default. Some states are searched only when named in states (live or costly registers, e.g. FL, GA, MA, NC, OH, VA, WA) and some of those charge per name searched whether or not it matches. matchMode contains (default; every word, whole words, legal-form words ignored), startsWith or exact. Delaware, Florida and Kentucky can only find names by their beginning. New York, Oregon, Pennsylvania and Iowa list active entities only, so a missing company there may simply be dissolved. includeDetails=false returns basic records only (cheaper); onlyActive keeps active entities. A state or a name that did not answer is NOT a no-match: the run's RUN_SUMMARY lists the states that answered, those that did not, and each name not answered (perState[].queriesNotAnswered). A record is what the register showed on that date, not a certificate of good standing. No API key.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "companyNames": {
+          "type": "array",
+          "title": "Company names",
+          "description": "Names to look up, one per line (up to 50). Each name is searched in every selected state. Matching is on whole words; legal-form words such as LLC, Inc, Corp and Ltd are ignored."
+        },
+        "entityNumbers": {
+          "type": "array",
+          "title": "Entity numbers",
+          "description": "State register numbers, one per line. A plain number is looked up in every selected state; put the state in front to pin it, for example NY:28021 or TX:0000981706."
+        },
+        "states": {
+          "type": "array",
+          "title": "States (free plan: 25 searches a month in named-only states)",
+          "description": "Two-letter codes. Leave empty to search the 20 states searched by default: AL, AR, CO, CT, DE, DC, HI, IA, ID, IL, KY, MN, NJ, NM, NY, ND, OR, PA, TX, WV. These 27 are searched only when named here: AK, AZ, FL, GA, KS, LA, ME, MD, MA, MI, MS, MT, NV, NH, NC, OH, OK, RI, SC, SD, TN, UT, VT, VA, WA, WI, WY. On Apify's free plan they allow 25 searches a month per account (one name or number in one state is one search); paid plans have no such limit. Premium and per-search states charge each search, hit or no hit (see Pricing). A state that is not covered yet is named in the run summary and costs nothing.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "matchMode": {
+          "type": "string",
+          "title": "Name matching",
+          "description": "How a name must match. Exact treats \"Acme\", \"ACME LLC\" and \"Acme, Inc.\" as the same name.",
+          "enum": [
+            "contains",
+            "startsWith",
+            "exact"
+          ],
+          "default": "contains"
+        },
+        "maxResultsPerState": {
+          "type": "integer",
+          "title": "Max results per state",
+          "description": "Most entities returned per name in each state. The best matches come first.",
+          "default": 25
+        },
+        "includeDetails": {
+          "type": "boolean",
+          "title": "Include full details",
+          "description": "On: registered agent, addresses, officers and the other fields the state publishes. Off: name, number, type, status and formation date only - a cheaper check.",
+          "default": true
+        },
+        "onlyActive": {
+          "type": "boolean",
+          "title": "Only active entities",
+          "description": "Keep only entities the state reports as active or in good standing.",
+          "default": false
         }
       },
       "additionalProperties": true
@@ -1565,6 +1713,17 @@ export const ACTORS = [
             "pelny"
           ],
           "default": "aktualny"
+        },
+        "onlyNew": {
+          "type": "boolean",
+          "title": "Only new or changed since the last run (monitor)",
+          "description": "For a scheduled watchlist. The first run returns every company and remembers it. Later runs return only companies whose board, supervisory board, proxies (prokurenci), shareholders, representation rule, name, address or share capital changed, with changeType, changedFields, previousValues and personChanges (who came in, who left). Unchanged companies are not returned and not charged. The memory is a named store in your own Apify account.",
+          "default": false
+        },
+        "monitorKey": {
+          "type": "string",
+          "title": "Monitor name (optional)",
+          "description": "Only with the monitor on. Give separate watchlists different names so each keeps its own memory; leave empty for one shared memory per extract type."
         }
       },
       "additionalProperties": true,
@@ -1669,7 +1828,7 @@ export const ACTORS = [
         "disableSessionCache": {
           "type": "boolean",
           "title": "Disable session cache (advanced)",
-          "description": "Advanced. By default the actor caches the KRZ guest token between your own runs (the token lives ~10h) so repeated/monitoring runs skip the slow browser bootstrap and run faster. The cache is private to your account and self-healing (a stale token is detected and refreshed automatically). Turn this on only to force a fresh session every run for debugging.",
+          "description": "Advanced. By default the actor reuses its connection to the KRZ register between your own runs for a few hours, so repeated and monitoring runs start faster. The saved connection stays in your account and is renewed automatically when it expires. Turn this on only to connect afresh on every run.",
           "default": false
         }
       },
@@ -2726,12 +2885,12 @@ export const ACTORS = [
         "dateFrom": {
           "type": "string",
           "title": "Decided on or after",
-          "description": "ISO date, YYYY-MM-DD. Note that six records in the register carry no decision date at all and are excluded by any date filter."
+          "description": "A date such as 2024-01-31 (also accepted: an ISO date-time, 2024-01, 2024, 31.01.2024, or a relative \"30 days\"). Note that six records in the register carry no decision date at all and are excluded by any date filter."
         },
         "dateTo": {
           "type": "string",
           "title": "Decided on or before",
-          "description": "ISO date, YYYY-MM-DD."
+          "description": "A date such as 2024-12-31 (same forms as above; a bare year or month means its last day)."
         },
         "fullText": {
           "type": "string",
