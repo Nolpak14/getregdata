@@ -1,6 +1,6 @@
-// Auto-generated from the live Apify fleet (deployed builds). 50 regdata actors.
+// Auto-generated from the live Apify fleet (deployed builds). 51 regdata actors.
 // Regenerate with: APIFY_TOKEN=... node scripts/gen-manifest.mjs
-// Generated 2026-11-30. Do not edit inputSchema by hand.
+// Generated 2026-12-02. Do not edit inputSchema by hand.
 export const ACTORS = [
   {
     "slug": "poland-kyb-check",
@@ -1140,6 +1140,38 @@ export const ACTORS = [
           "title": "Fiscal years per company",
           "description": "How many of the most recent fiscal years to return for each company (1 to 3). Each year is one row and one charge.",
           "default": 1
+        }
+      },
+      "additionalProperties": true,
+      "required": [
+        "companyIds"
+      ]
+    }
+  },
+  {
+    "slug": "slovakia-annual-accounts",
+    "tool": "regdata_slovakia_annual_accounts",
+    "title": "Slovakia Annual Accounts - Účtovná závierka by IČO",
+    "description": "Get the filed annual accounts (účtovná závierka) of Slovak companies by IČO (8 digits, leading zeros optional; up to 1,000) from the official Register of Financial Statements (Register účtovných závierok): revenue, operating profit, profit before tax, net profit, total/fixed/current assets, cash, equity, share capital, long- and short-term liabilities and total liabilities, with the prior year from the same filing. One row per company, fiscal year (1-5 most recent, from fiscal year 2014) and statement type (company, plus group accounts on request; companies that file group accounts only return those). Figures in EUR. grossProfit and employees are not on the Slovak forms and stay null. _parseQuality: verified = balance sheet and income statement add up; partial = they add up but revenue, profit or equity was not filed; unverified = figures do not reconcile. A row with success:false is NOT a clean bill of health: parse_failed means accounts exist but have no figures in structured form - IFRS filers (banks, insurers, listed and other public-interest companies) file a PDF document only, and non-profits file on other forms; not_found = no such IČO; no_filings = registered but no accounts filed; natural_person = sole trader, refused with no name or figures. Failure rows (invalid_id, not_found, no_filings, parse_failed, natural_person) are not charged. The latest year appears only once the company has filed it. If the run is not finished in time, the tool returns {status, runId, note} - call regdata_run_result with that runId instead of re-running (re-running bills twice). No API key.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "companyIds": {
+          "type": "array",
+          "title": "IČO numbers",
+          "description": "Slovak company identification numbers (IČO, 8 digits), up to 1,000 per run. Example: 00643581. Leading zeros may be left out."
+        },
+        "years": {
+          "type": "integer",
+          "title": "Fiscal years per company",
+          "description": "How many of the most recent fiscal years to return for each company (1 to 5). Each year read is one row and one charge.",
+          "default": 1
+        },
+        "includeConsolidated": {
+          "type": "boolean",
+          "title": "Include group (consolidated) accounts",
+          "description": "Also return the consolidated group accounts next to the company's own accounts. Each group statement read is an extra row and an extra charge. Companies that file group accounts only get them either way. Off by default.",
+          "default": false
         }
       },
       "additionalProperties": true,
