@@ -15,13 +15,19 @@ every beneficial owner, returned as a single verdict. The per-registry tools are
 depth behind that answer, and the way to run the same jobs elsewhere.
 
 Each registry is exposed as its own tool (e.g. `regdata_crbr_beneficial_owners`,
-`regdata_germany_handelsregister`, `regdata_adverse_media`), plus three helpers:
+`regdata_germany_handelsregister`, `regdata_adverse_media`), plus four helpers:
 
 - `regdata_catalog` - list every registry tool and what it returns.
 - `regdata_describe` - fetch a specific actor's live input schema so the agent
   builds a correct call.
 - `regdata_run_result` - collect a check that was still running when its tool call
   returned.
+- `regdata_estimate_cost` - price a run before running it: free, no Apify token, nothing
+  charged. Returns the total at Apify free-plan list prices, a line per price event, the
+  assumptions, optional events and a suggested spend cap.
+
+Every registry tool also takes `maxTotalChargeUsd`, a spend cap for that run: Apify stops
+charging at that amount. `regdata_estimate_cost` suggests one.
 
 ## Long checks return a handle, not a failure
 

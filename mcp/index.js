@@ -91,11 +91,13 @@ async function settle(run, label, maxItems) {
 // composite were 21-148s against a 60s client default, so this was routine, not rare.
 // Starting async means the runId exists from the first response and a disconnect is
 // always recoverable.
-async function runActor(slug, input, { maxItems } = {}) {
+async function runActor(slug, input, { maxItems, maxTotalChargeUsd } = {}) {
   const url = new URL(`${APIFY_BASE}/acts/regdata~${slug}/runs`);
   url.searchParams.set("token", requireToken());
   url.searchParams.set("waitForFinish", String(WAIT_SECS)); // Apify caps this at 60
   if (maxItems) url.searchParams.set("maxItems", String(maxItems));
+  // Spend cap for pay-per-event runs: Apify stops charging the run at this amount.
+  if (maxTotalChargeUsd) url.searchParams.set("maxTotalChargeUsd", String(maxTotalChargeUsd));
   const run = await apiJson(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -138,11 +140,36 @@ async function describeActor(slug) {
 const bySlug = Object.fromEntries(ACTORS.map((a) => [a.slug, a]));
 const byTool = Object.fromEntries(ACTORS.map((a) => [a.tool, a]));
 
-// One tool per actor + three helpers (catalog, run_result, describe).
+// One tool per actor + four helpers (catalog, run_result, estimate_cost, describe).
 const MAX_ITEMS_PROP = {
   type: "integer",
   description: "Optional cap on billed dataset items returned.",
 };
+const MAX_CHARGE_PROP = {
+  type: "number",
+  description:
+    "Optional spend cap in USD for this run: Apify stops charging at this amount. regdata_estimate_cost suggests one.",
+};
+
+// Free, keyless cost estimate served by getregdata.com from the actors' live Apify prices.
+// The /mcp/ path segment lets Cloudflare count calls from this tool separately.
+const ESTIMATE_URL = process.env.GETREGDATA_ESTIMATE_URL || "https://getregdata.com/api/estimate/mcp/";
+const ESTIMATE_PARAMS = ["slug", "queries", "runs", "results", "beneficialOwners", "hits", "gazetteDays"];
+
+async function estimateCost(args) {
+  const url = new URL(ESTIMATE_URL);
+  for (const k of ESTIMATE_PARAMS) {
+    if (args[k] !== undefined && args[k] !== null) url.searchParams.set(k, String(args[k]));
+  }
+  const res = await fetch(url, { headers: { "User-Agent": `getregdata-mcp/${pkg.version}` } });
+  const text = await res.text();
+  if (!res.ok) {
+    let msg = text.slice(0, 300);
+    try { msg = JSON.parse(text).error?.message ?? msg; } catch { /* not JSON */ }
+    throw new Error(`Estimate failed (${res.status}): ${msg}`);
+  }
+  return text;
+}
 
 function buildToolList() {
   const actorTools = ACTORS.map((a) => {
@@ -150,12 +177,12 @@ function buildToolList() {
     const schema = a.inputSchema
       ? {
           ...a.inputSchema,
-          properties: { ...a.inputSchema.properties, maxItems: MAX_ITEMS_PROP },
+          properties: { ...a.inputSchema.properties, maxItems: MAX_ITEMS_PROP, maxTotalChargeUsd: MAX_CHARGE_PROP },
         }
       : {
           type: "object",
           description: `Input for regdata/${a.slug}. Freeform - matches the actor's Apify input schema.`,
-          properties: { maxItems: MAX_ITEMS_PROP },
+          properties: { maxItems: MAX_ITEMS_PROP, maxTotalChargeUsd: MAX_CHARGE_PROP },
           additionalProperties: true,
         };
     const hint = a.inputSchema
@@ -203,6 +230,29 @@ function buildToolList() {
       },
     },
     {
+      name: "regdata_estimate_cost",
+      description:
+        "Price a regdata run BEFORE running it - free, no Apify token needed, nothing is charged. " +
+        "Give the actor slug (from regdata_catalog) and how many names or numbers you will search; returns the total in USD " +
+        "at Apify free-plan list prices (paid plans pay the same or less), a line per price event, the assumptions behind it, " +
+        "optional events that may add cost, and a suggested spend cap to pass as maxTotalChargeUsd when you run the tool. " +
+        "Call it without a slug to list the actors it can price. For regdata_poland_kyb_check, beneficialOwners per company " +
+        "drives the cost (each owner adds two debtor-register searches); the default assumes 2.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          slug: { type: "string", description: "Actor slug, e.g. poland-kyb-check or krz-debtor-scraper. Omit to list priced actors." },
+          queries: { type: "integer", description: "Companies, names or numbers you will search (default 1)." },
+          runs: { type: "integer", description: "How many separate runs (default 1). Per-run fees repeat." },
+          results: { type: "integer", description: "Expected billed result rows, if different from the default stated in the assumptions." },
+          beneficialOwners: { type: "integer", description: "poland-kyb-check only: beneficial owners per company (default 2)." },
+          hits: { type: "integer", description: "poland-kyb-check only: companies or owners expected to have insolvency proceedings (default 0)." },
+          gazetteDays: { type: "integer", description: "belgium-insolvency-scraper only: gazette publication days read per run (default 5)." },
+        },
+        additionalProperties: false,
+      },
+    },
+    {
       name: "regdata_describe",
       description:
         "Fetch the live input schema + description for one actor so you can construct a correct call. Provide either the actor slug or its tool name.",
@@ -246,10 +296,15 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
       const info = await describeActor(slug);
       return { content: [{ type: "text", text: JSON.stringify(info, null, 2) }] };
     }
+    if (name === "regdata_estimate_cost") {
+      const slug = args.slug || undefined;
+      if (slug && !bySlug[slug]) throw new Error(`Unknown actor slug: ${slug}. Call regdata_catalog for the list.`);
+      return { content: [{ type: "text", text: await estimateCost({ ...args, slug }) }] };
+    }
     const actor = byTool[name];
     if (!actor) throw new Error(`Unknown tool: ${name}`);
-    const { maxItems, ...input } = args;
-    const items = await runActor(actor.slug, input, { maxItems });
+    const { maxItems, maxTotalChargeUsd, ...input } = args;
+    const items = await runActor(actor.slug, input, { maxItems, maxTotalChargeUsd });
     return { content: [{ type: "text", text: items }] };
   } catch (err) {
     return {
@@ -261,4 +316,4 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
 
 const transport = new StdioServerTransport();
 await server.connect(transport);
-console.error(`getregdata MCP server ready - ${ACTORS.length} registry tools + catalog/run_result/describe.`);
+console.error(`getregdata MCP server ready - ${ACTORS.length} registry tools + catalog/run_result/estimate_cost/describe.`);
