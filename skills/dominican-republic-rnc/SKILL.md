@@ -56,17 +56,13 @@ Ask the user for whichever is missing:
 
 ## Data source (no key)
 
-One direct download - fetch, unzip, cache, and query locally. Refresh periodically (DGII updates the file).
+One public file - download it once, keep it, and query it locally. Refresh periodically (DGII updates the file).
 
 | Source | Format | URL |
 |---|---|---|
 | DGII RNC padron | ZIP -> TXT | `https://dgii.gov.do/app/WebApps/Consultas/RNC/DGII_RNC.zip` |
 
-```bash
-# Download the full padron (~22.5 MB). On a 403, have the user download it in a browser instead.
-curl -sL -o DGII_RNC.zip "https://dgii.gov.do/app/WebApps/Consultas/RNC/DGII_RNC.zip"
-unzip -o DGII_RNC.zip          # -> DGII_RNC.TXT
-```
+Save the ZIP (~22.5 MB) from that URL as `DGII_RNC.zip` with your usual HTTP client. If the server answers `403`, ask the user to download it in a browser and give you the file. The archive holds one text file, `DGII_RNC.TXT`; read it straight from the ZIP as below.
 
 **The file: `DGII_RNC.TXT`** - 783,582 rows, **pipe-delimited**, **no header row**, **Latin-1 (ISO-8859-1) encoded** (NOT UTF-8 - decode as latin-1 or names with accents break). Map columns **by position**:
 
@@ -83,8 +79,10 @@ unzip -o DGII_RNC.zip          # -> DGII_RNC.TXT
 
 ```python
 # Query the padron locally - decode as latin-1, split on '|', map by position.
-with open("DGII_RNC.TXT", encoding="latin-1") as f:
-    for line in f:
+import io, zipfile
+
+with zipfile.ZipFile("DGII_RNC.zip") as z, z.open("DGII_RNC.TXT") as raw:
+    for line in io.TextIOWrapper(raw, encoding="latin-1"):
         c = line.rstrip("\n").split("|")
         rnc, razon, comercial, actividad = c[0], c[1], c[2], c[3]
         estado, regimen = c[8], c[9]
@@ -94,7 +92,7 @@ with open("DGII_RNC.TXT", encoding="latin-1") as f:
 ## Workflow: a Dominican KYB check
 
 ```
-1. Fetch / refresh the padron (once) and cache DGII_RNC.TXT locally.
+1. Get / refresh the padron (once) and keep DGII_RNC.zip locally.
    Do NOT re-download per lookup - it is one 22.5 MB file for the whole register.
 
 2. Resolve identity
