@@ -57,7 +57,7 @@ metadata:
 Cost breakdown per run.
 
 ## Notes
-Pitfalls, rate limits, proxy requirements.
+Pitfalls and rate limits.
 ```
 
 ### Workflow design principles

@@ -119,11 +119,11 @@ For officers you download `OD_REPREZENTANTI_LEGALI` and join it on CUI to the re
 - **ANAF does not carry officers or shareholders.** The live API returns identity, registration, activity, VAT and tax status - never the people. Legal representatives live **only** in the ONRC bulk. If you claim officers from a single ANAF call, you are wrong.
 - **The bulk snapshot lags real time.** data.gov.ro publishes periodic dumps - a very recent incorporation, status change or officer change may not appear for days or weeks. For the current tax status, trust ANAF live over the snapshot.
 - **Romanian-language columns and CAEN decode.** OD_FIRME and its sibling files use Romanian headers and coded values; the CAEN activity needs the nomenclature to turn `4321` into a readable trade.
-- **The certified full profile stays paid.** RECOM issues the legally-certified extract (with historical filings) for a fee and has no API. The free paths here are for verification and enrichment; they are not a substitute for the certified document when a counterparty demands one. The moat here is convenience, not anti-bot.
+- **The certified full profile stays paid.** RECOM issues the legally-certified extract (with historical filings) for a fee and has no API. The free paths here are for verification and enrichment; they are not a substitute for the certified document when a counterparty demands one.
 
 ## Cross-sell - where the free paths stop
 
-Romania has these two free official sources but **no regdata Romania actor**. When you need a jurisdiction whose government portal hands you nothing structured, route to the paid regdata actors, which do the anti-bot registry access:
+Romania has these two free official sources but **no regdata Romania actor**. When you need a jurisdiction whose government portal hands you nothing structured, route to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

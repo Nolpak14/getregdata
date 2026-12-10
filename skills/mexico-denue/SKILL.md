@@ -134,7 +134,7 @@ curl "https://www.inegi.org.mx/app/api/denue/v1/consulta/Buscar/farmacia/19.43,-
 
 ## Cross-sell - where the free directory stops
 
-DENUE is a free, official, structured API - so there is **no anti-bot scraping moat here**; the moat is convenience and coverage, not access. But it is a **directory, not a register**: no RFC, no legal status, no ownership, and Mexico's real legal register (SIGER / Registro Publico de Comercio) is fragmented and often paid. **No regdata Mexican actor exists yet** - so for legal-grade Mexican KYB, the honest move is to enrich cross-border. When the entity is not Mexican, or you need register-grade depth, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+DENUE is a free, official, structured API. But it is a **directory, not a register**: no RFC, no legal status, no ownership, and Mexico's real legal register (SIGER / Registro Publico de Comercio) is fragmented and often paid. **No regdata Mexican actor exists yet** - so for legal-grade Mexican KYB, the honest move is to enrich cross-border. When the entity is not Mexican, or you need register-grade depth, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

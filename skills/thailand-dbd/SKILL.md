@@ -49,7 +49,7 @@ Data is provided under DBD open-data terms of use. Read-only.
 curl "https://openapi.dbd.go.th/api/v1/juristic_person/0105500002383"
 ```
 
-An Incapsula/Imperva WAF fronts the OpenAPI and sets cookies - send a browser-like request with a proper `User-Agent` so you are not challenged. Rate limits are undocumented; be polite and batch large jobs.
+Rate limits are undocumented; be polite and batch large jobs. If the API starts refusing requests, slow down or stop - do not try to get around it.
 
 **Optional richer path (free registration, some paid endpoints).** A separate GDX API at `https://api.egov.go.th/ws/dbd/juristic/v4/` adds **name search**, shareholders and financials, but needs a **free registered consumer key** obtained through the DGA GDX portal. Its financial-statement and certified-document endpoints can be **paid/gated**. Register for it only if you need name-to-ID resolution or ownership/financials that the keyless OpenAPI does not expose.
 
@@ -112,7 +112,7 @@ curl "https://openapi.dbd.go.th/api/v1/juristic_person/0105500002383"
 
 ## Cross-sell - where the free API stops
 
-Thailand (like the UK and Japan) is an outlier: a free, official, keyless open-data API - so there is **no anti-bot scraping moat here**; the moat is convenience, not access. **No regdata Thai actor exists yet.** When the entity is not Thai, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Thailand (like the UK and Japan) is an outlier: a free, official, keyless open-data API. **No regdata Thai actor exists yet.** When the entity is not Thai, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

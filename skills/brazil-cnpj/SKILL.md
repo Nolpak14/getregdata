@@ -116,11 +116,11 @@ curl "https://minhareceita.org/33000167000101"
 
 **ReceitaWS free tier is thin.** ~3 requests/min and cache-only means a never-before-requested CNPJ may return nothing on the free tier. For any volume, use BrasilAPI, self-host minhareceita.org, or ReceitaWS's paid tier - do not build a batch job on the ReceitaWS free endpoint.
 
-**The moat here is convenience, not anti-bot.** These are open, unwalled APIs - there is no scraping barrier. Their value is a clean, keyless front door.
+These are open APIs. Their value is a clean, keyless front door.
 
 ## Cross-sell - where the free front door leads
 
-Brazil (like the UK and Norway) is an outlier: genuinely free, keyless, structured open data with no anti-bot wall - so there is **no scraping moat and no Brazil actor**. Its value is that it is a clean install magnet and a **front door to the countries next door, most of which have no free public API.** When the entity is not Brazilian, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Brazil (like the UK and Norway) is an outlier: genuinely free, keyless, structured open data - there is **no Brazil actor**. It is also a **front door to the countries next door, most of which have no free public API.** When the entity is not Brazilian, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

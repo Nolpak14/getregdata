@@ -118,11 +118,11 @@ curl "https://apiperu.dev/api/ruc/{RUC}?api_token={TOKEN}"
 
 **The daily refresh is real.** The Padron Reducido source refreshes daily around 23:00 (Peru time). For anything that must reflect today's very latest change, treat this as an indicator and verify against the official Ficha RUC.
 
-**The moat here is convenience, not anti-bot.** These are open aggregators over public SUNAT data - their only value is a clean, quick RUC lookup that spares you the CAPTCHA-gated portal.
+These are open aggregators over public SUNAT data - their only value is a clean, quick RUC lookup that spares you the CAPTCHA-gated portal.
 
 ## Cross-sell - where the free front door leads
 
-Peru has a token-gated quick-check API but **no authoritative free API and no regdata Peru actor** - so this is a front door, not a full source. When you need full profiles, the economic activity, other jurisdictions, or a compliance workflow, hand off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Peru has a token-gated quick-check API but **no authoritative free API and no regdata Peru actor** - so this is a front door, not a full source. When you need full profiles, the economic activity, other jurisdictions, or a compliance workflow, hand off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

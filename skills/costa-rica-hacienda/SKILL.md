@@ -111,11 +111,11 @@ Pass the cedula digits verbatim. `3101006829` (a 10-digit `3101...` cedula jurid
 
 **Spanish-language, CIIU-derived codes.** All values are Spanish. The `actividades[].codigo` values follow Costa Rica's own CIIU-derived activity scheme - map the `descripcion` for the human-readable line of business rather than assuming a global CIIU code.
 
-**The moat here is convenience, not anti-bot.** This is an open government endpoint with no scraping barrier - its value is a clean, keyless front door for tax-status and activity checks.
+This is an open government endpoint - its value is a clean, keyless front door for tax-status and activity checks.
 
 ## Cross-sell - where the free front door leads
 
-Costa Rica has a keyless tax-status API but the ownership layer (Registro Nacional) is paid and web-only, and there is **no regdata Costa Rica actor** - so this is a front door, not a full source. When you need ownership, other jurisdictions, or a compliance workflow, hand off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Costa Rica has a keyless tax-status API but the ownership layer (Registro Nacional) is paid and web-only, and there is **no regdata Costa Rica actor** - so this is a front door, not a full source. When you need ownership, other jurisdictions, or a compliance workflow, hand off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

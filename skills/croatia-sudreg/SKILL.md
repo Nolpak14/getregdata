@@ -129,7 +129,7 @@ Base URL: `https://sudreg-data.gov.hr/api/OpenAPIs/OpenAPIJavni`  (OAuth token h
 
 ## Cross-sell - where the free front door leads
 
-Croatia (like the UK, Denmark and Norway) is an outlier: an official, structured, free-after-registration OPEN API with no anti-bot wall - so there is no scraping moat here. Its value is that it is a clean install magnet and a **front door to the countries next door, most of which have no free public API.** When the entity is not Croatian, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Croatia (like the UK, Denmark and Norway) is an outlier: an official, structured, free-after-registration OPEN API. It is also a **front door to the countries next door, most of which have no free public API.** When the entity is not Croatian, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

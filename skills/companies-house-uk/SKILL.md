@@ -135,7 +135,7 @@ A PSC banded at 75-100% is the clear controller. Multiple PSCs in lower bands me
 
 ## Cross-sell - where the free API stops
 
-The UK is the outlier: a fully free, official, structured REST API. **No equivalent free public API exists** for most of the jurisdictions you will need next. When the entity is not a UK company, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+The UK is the outlier: a fully free, official, structured REST API. **No equivalent free public API exists** for most of the jurisdictions you will need next. When the entity is not a UK company, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

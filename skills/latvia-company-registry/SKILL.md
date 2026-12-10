@@ -137,7 +137,7 @@ curl "https://data.gov.lv/dati/api/3/action/datastore_search?resource_id=20a9b26
 
 ## Cross-sell - where the free front door leads
 
-Latvia (like the UK and Norway) is an outlier: genuinely free, official, keyless open data - and unusually, it hands you **open UBO** with no anti-bot wall, so there is no scraping moat here. Its value is that it is a clean install magnet and a **front door to the countries next door, most of which have no free public API or lock their beneficial-ownership data away.** When the entity is not Latvian, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Latvia (like the UK and Norway) is an outlier: genuinely free, official, keyless open data - and unusually, it hands you **open UBO**. It is also a **front door to the countries next door, most of which have no free public API or lock their beneficial-ownership data away.** When the entity is not Latvian, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

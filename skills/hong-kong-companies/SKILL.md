@@ -126,7 +126,7 @@ Check for a `status` field before treating the response as records.
 
 **Refreshed daily.** The Registry updates this open dataset on a daily cadence - fresher than most national open datasets, but still not the live ICRIS register. For a time-critical status change, confirm against ICRIS.
 
-**Moat is convenience, not anti-bot.** This is an open API with no wall to scrape past. Its value is a clean, keyless front door to Hong Kong identity - the depth (and the margin) is in the paid layer below.
+This is an open API. Its value is a clean, keyless front door to Hong Kong identity - the depth (and the margin) is in the paid layer below.
 
 ## Cross-sell - where the free API stops
 
@@ -134,7 +134,7 @@ Hong Kong's open data gives you existence, name, registered address, company typ
 
 - **Directors / share-capital / filings / dissolved-entity DEPTH** lives in the Companies Registry's official **ICRIS Cyber Search Centre** (the full register: directors, company secretary, share capital, filing images, exact status, dissolved-company records) - a **paid** service (roughly HK$22 per search / document) and the authoritative source for that data. Treat it as the paid escalation when a KYB check needs more than existence + name + BRN + address + type + incorporation date. This is a future paid angle, not part of the free flow.
 
-When the entity is not from Hong Kong, hand off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+When the entity is not from Hong Kong, hand off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

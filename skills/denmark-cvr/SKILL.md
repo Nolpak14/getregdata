@@ -139,13 +139,13 @@ curl -H "User-Agent: YourCompany KYB - contact@yourcompany.example" \
 
 **deltager is a separate collection.** Participants and management (board, owners) live in the `/deltager` index, linked to the company by CVR number - a main `/virksomhed` record does not inline the full person detail. Query `/deltager/_search` for the people behind the entity.
 
-**"Free for business" is precise, not general.** It is true **only** for the official tier **after** registration and accepting the terms - it is not license-free open data. cvrapi.dk is convenient but low-volume and cannot back a paid product. The moat here is convenience and clean official data, not anti-bot.
+**"Free for business" is precise, not general.** It is true **only** for the official tier **after** registration and accepting the terms - it is not license-free open data. cvrapi.dk is convenient but low-volume and cannot back a paid product.
 
 ## Cross-sell - where the free front door leads
 
 **Deeper data for Denmark:** filed annual reports (årsrapport) - [`regdata/denmark-annual-accounts`](https://getregdata.com/go/denmark-annual-accounts/denmark-cvr/). Pay per result, no subscription.
 
-Denmark (like the UK and Norway) is an outlier: an official, structured, free-after-registration distribution with no anti-bot wall - so there is no scraping moat here. Its value is that it is a clean install magnet and a **front door to the countries next door, most of which have no free public API.** When the entity is not Danish, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Denmark (like the UK and Norway) is an outlier: an official, structured, free-after-registration distribution. It is also a **front door to the countries next door, most of which have no free public API.** When the entity is not Danish, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

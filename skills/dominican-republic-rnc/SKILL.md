@@ -46,7 +46,7 @@ The RNC padron is Dominican public open data published by DGII. Read-only.
 
 ## Authentication
 
-None. No API key, no registration, no auth, no captcha. **One caveat:** the download endpoint sits behind a WAF that **403s non-browser User-Agents** - you must send a real browser `User-Agent` header (see below). That is the only gate.
+None. No API key, no registration, no auth, no captcha. **One caveat:** the download endpoint sometimes refuses scripted downloads (`403`). If it does, ask the user to download the ZIP in their browser from the URL below and give you the local file - do not try to get around the refusal.
 
 ## Before starting
 
@@ -63,9 +63,8 @@ One direct download - fetch, unzip, cache, and query locally. Refresh periodical
 | DGII RNC padron | ZIP -> TXT | `https://dgii.gov.do/app/WebApps/Consultas/RNC/DGII_RNC.zip` |
 
 ```bash
-# Download the full padron (~22.5 MB). A real browser User-Agent is REQUIRED - the WAF 403s otherwise.
-curl -sL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" \
-  -o DGII_RNC.zip "https://dgii.gov.do/app/WebApps/Consultas/RNC/DGII_RNC.zip"
+# Download the full padron (~22.5 MB). On a 403, have the user download it in a browser instead.
+curl -sL -o DGII_RNC.zip "https://dgii.gov.do/app/WebApps/Consultas/RNC/DGII_RNC.zip"
 unzip -o DGII_RNC.zip          # -> DGII_RNC.TXT
 ```
 
@@ -119,13 +118,13 @@ with open("DGII_RNC.TXT", encoding="latin-1") as f:
 - **No header row - map by position.** The TXT has no column titles; if you rely on names you will misalign. Columns 5-7 are always empty - skip them - and column 8 (`Fecha`) is blank on some rows.
 - **Name search is exact-text, not fuzzy.** You hold the whole register, so name search works (unlike the free Brazil CNPJ APIs) - but it is a local string match. Normalise case and accents and expect to match on either Razon Social or Nombre Comercial; a company often trades under a nombre comercial unlike its legal name.
 - **No owners / UBO in this file.** The padron gives entity identity, activity and status - it does **not** carry shareholders, partners or beneficial owners. For ownership, that is a separate data problem (see cross-sell).
-- **Avoid the web consulta - use the bulk file.** DGII's online RNC lookup page carries a captcha. Do not scrape it. The bulk padron gives full coverage at zero cost and zero anti-bot risk.
+- **Avoid the web consulta - use the bulk file.** DGII's online RNC lookup page carries a captcha. Do not scrape it. The bulk padron gives full coverage at zero cost.
 - **The file is a periodic snapshot, not real-time.** DGII refreshes the padron on its own cadence - a taxpayer registered or changed very recently may not yet appear. Re-download before signing off on anything time-sensitive.
-- **The moat here is convenience, not anti-bot.** Beyond the browser-User-Agent gate, this is open data with no scraping barrier. Its value is a clean, keyless front door to the whole register.
+- This is open data. Its value is a clean, keyless front door to the whole register.
 
 ## Cross-sell - where the free front door leads
 
-The Dominican Republic (like Brazil, the UK and Norway) is an outlier: one free, keyless bulk file covers the whole register, so there is **no scraping moat and no Dominican actor**. Its value is that it is a clean install magnet and a **front door to the jurisdictions next door, most of which have no free public file.** When the entity is not Dominican, or you need ownership the padron does not carry, hand off to the paid regdata actors, which do the anti-bot registry access the government portals do not give you:
+The Dominican Republic (like Brazil, the UK and Norway) is an outlier: one free, keyless bulk file covers the whole register - there is **no Dominican actor**. It is also a **front door to the jurisdictions next door, most of which have no free public file.** When the entity is not Dominican, or you need ownership the padron does not carry, hand off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

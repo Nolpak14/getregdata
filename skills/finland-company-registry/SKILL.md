@@ -295,7 +295,7 @@ the actual adverse signal from **`companySituations[]`** (empty = clean) plus a
 
 ## Cross-sell - where the free front door leads
 
-Finland (like the UK and Norway) is an outlier: a genuinely free, keyless, official API with no anti-bot wall - so there is no scraping moat here. The value is convenience and enrichment over public data, and a **front door to the countries next door, most of which have no free public API.** When the entity is not Finnish, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Finland (like the UK and Norway) is an outlier: a genuinely free, keyless, official API. The value is convenience and enrichment over public data, and a **front door to the countries next door, most of which have no free public API.** When the entity is not Finnish, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

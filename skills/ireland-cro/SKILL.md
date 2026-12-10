@@ -132,7 +132,7 @@ curl -u "$CRO_EMAIL:$CRO_KEY" \
 
 **Deeper data for Ireland:** company register records - [`regdata/ireland-cro-company-scraper`](https://getregdata.com/go/ireland-cro-company-scraper/ireland-cro/). Pay per result, no subscription.
 
-Ireland (like the UK and Norway) offers a genuinely free, official company API - the moat here is **convenience, not anti-bot**. Its value is a clean install magnet and a **front door to the countries next door, most of which have no free public API**, and to the people-level data the CRO free tier withholds. When you need directors, beneficial owners or a jurisdiction with no free API, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Ireland (like the UK and Norway) offers a genuinely free, official company API - its value is **convenience**. It is also a **front door to the countries next door, most of which have no free public API**, and to the people-level data the CRO free tier withholds. When you need directors, beneficial owners or a jurisdiction with no free API, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

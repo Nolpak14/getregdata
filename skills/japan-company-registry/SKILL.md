@@ -141,7 +141,7 @@ For the *canonical* corporate-number record (number + name + address only), Japa
 
 ## Cross-sell - where the free API stops
 
-Japan (like the UK and Norway) is an outlier: a free, official, structured open-data API - so there is **no anti-bot scraping moat here**; the moat is convenience and enrichment, not access. **No regdata Japanese actor exists yet** (low competition for a JP KYB skill - a clean install magnet). When the entity is not Japanese, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Japan (like the UK and Norway) is an outlier: a free, official, structured open-data API. **No regdata Japanese actor exists yet.** When the entity is not Japanese, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

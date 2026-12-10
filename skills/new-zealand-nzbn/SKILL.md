@@ -133,7 +133,7 @@ curl -H "Ocp-Apim-Subscription-Key: $NZBN_KEY" -H "Accept: application/json" \
 
 The NZBN API gives you clean identity, status, addresses and public roles - great for resolution and a pass/fail on "is this a real, registered NZ business". For **full directors, shareholders and filing history** you need the **Companies Office register**, which is a *separate* MBIE API product (`/api/companies-register`) - that is where the statutory depth lives.
 
-Beyond New Zealand, **no equivalent free public API exists** for most jurisdictions you will need next. When the entity is not a NZ business, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Beyond New Zealand, **no equivalent free public API exists** for most jurisdictions you will need next. When the entity is not a NZ business, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

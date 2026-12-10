@@ -114,11 +114,11 @@ For large or joined pulls, CKAN also exposes `datastore_search_sql?sql=...`; the
 
 **Watch for OCR-style artifacts in values.** Some names carry transcription quirks (e.g. `בע~מ` where the source is `בע"מ`). Normalise before exact string-matching a name.
 
-**It is a periodic dump, not a live registry.** The data reflects the last publish, not the register's current second-by-second state. For a time-sensitive check, note the freshness caveat. The moat here is convenience, not anti-bot access - this is genuinely open data.
+**It is a periodic dump, not a live registry.** The data reflects the last publish, not the register's current second-by-second state. For a time-sensitive check, note the freshness caveat.
 
 ## Cross-sell - where the free front door leads
 
-Israel (like the UK and Norway) is an outlier: a genuinely free, official, open dataset with no anti-bot wall - so there is no scraping moat here, and **there is no Israel actor in the regdata fleet**. Its value is that it is a clean install magnet and a **front door to the countries next door, most of which have no free public API.** When the entity is not Israeli, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Israel (like the UK and Norway) is an outlier: a genuinely free, official, open dataset, and **there is no Israel actor in the regdata fleet**. It is also a **front door to the countries next door, most of which have no free public API.** When the entity is not Israeli, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

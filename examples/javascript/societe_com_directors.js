@@ -6,9 +6,8 @@
  * financials, shareholders, subsidiaries. Essential for French due diligence -
  * the official SIRENE/INPI APIs don't expose director networks.
  *
- * Note: Keyless - no proxy and no API key needed. Societe.com uses DataDome
- * anti-bot protection that blocks datacenter IPs, but the actor clears it for
- * you (that cost is baked into the per-result price).
+ * Note: Keyless - nothing to configure beyond your Apify token. Everything
+ * the run needs is included in the per-result price.
  *
  * Cost: $0.005/company record + $0.025 start fee
  */
@@ -28,7 +27,7 @@ const run = await client.actor('regdata/societe-com-scraper').call({
     includeDirectors: true,
     includeFinancials: true,
     maxResults: 3,
-    // No proxy or API key needed - the actor handles anti-bot internally
+    // Nothing else to configure
 });
 
 const { items } = await client.dataset(run.defaultDatasetId).listItems();

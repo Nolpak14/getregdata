@@ -128,11 +128,11 @@ curl "https://abr.business.gov.au/json/MatchingNames.aspx?name=department+of+ind
 
 **Name search returns candidates, not a verdict.** `MatchingNames.aspx` gives ranked matches with relevance scores; a high score is a strong candidate, not a confirmed identity. Always resolve to the ABN and re-pull via endpoint 1 before you rely on entity type, status or location.
 
-**Free ABR core data is not the full ASIC register.** ABN Lookup returns identity, status, GST and location - it does **not** return company directors/officers, filings, share structure or historical documents. That depth lives in the fuller ASIC company register, which is a **separate paid service** - do not conflate the two, and do not expect directors or documents back from this free API. The moat here is convenience, not anti-bot.
+**Free ABR core data is not the full ASIC register.** ABN Lookup returns identity, status, GST and location - it does **not** return company directors/officers, filings, share structure or historical documents. That depth lives in the fuller ASIC company register, which is a **separate paid service** - do not conflate the two, and do not expect directors or documents back from this free API.
 
 ## Cross-sell - where the free API stops
 
-There is no regdata actor for Australia - the ABN Lookup web services are the free front door, and for officers/filings you would go to the separate paid ASIC register. Where the real scraping moat matters is the jurisdictions with **no free public API at all.** When the entity is not Australian, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+There is no regdata actor for Australia - the ABN Lookup web services are the free front door, and for officers/filings you would go to the separate paid ASIC register. Most other jurisdictions have **no free public API at all.** When the entity is not Australian, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

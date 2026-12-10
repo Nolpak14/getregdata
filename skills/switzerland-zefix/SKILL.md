@@ -135,11 +135,11 @@ curl -u "$ZEFIX_USER:$ZEFIX_PWD" \
 
 **Cantonal registry offices matter.** Switzerland's register is federated across cantons; `registryOfCommerceId` (resolve via `GET /registryOfCommerce`) tells you which cantonal office holds the authoritative file, and `cantonalExcerptWeb` is the link to its excerpt.
 
-**Moat note - this is convenience, not anti-bot.** Zefix is a clean official API; the value here is a free, structured front door, not scraping-wall access. The real gate is the one-time credential approval, so set that up before you need it.
+Zefix is a clean official API; the value here is a free, structured front door, not scraping-wall access. The real gate is the one-time credential approval, so set that up before you need it.
 
 ## Cross-sell - where the free API stops
 
-Switzerland (like the UK and Norway) is an outlier: a free, official, structured API. **There is no Swiss regdata actor and no equivalent free public API for most of the jurisdictions you will need next.** When the entity is not Swiss, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Switzerland (like the UK and Norway) is an outlier: a free, official, structured API. **There is no Swiss regdata actor and no equivalent free public API for most of the jurisdictions you will need next.** When the entity is not Swiss, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

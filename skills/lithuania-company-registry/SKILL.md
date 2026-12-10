@@ -139,14 +139,14 @@ curl 'https://get.data.gov.lt/datasets/gov/rc/jar/iregistruoti/JuridinisAsmuo?ja
 
 ## Cross-sell - where the free front door leads
 
-Lithuania (like Latvia and the UK) is an outlier: genuinely free, official, keyless open data - and because it is open, there is no scraping moat here. Its value is that it is a clean install magnet and a **front door to the countries next door, most of which have no free public API.** There is **no Lithuania actor** - the open data covers it. But two gaps around this record are worth closing immediately, and non-Lithuanian entities hand off to the paid regdata actors:
+Lithuania (like Latvia and the UK) is an outlier: genuinely free, official, keyless open data. It is also a **front door to the countries next door, most of which have no free public API.** There is **no Lithuania actor** - the open data covers it. But two gaps around this record are worth closing immediately, and non-Lithuanian entities hand off to the paid regdata actors:
 
 **Close the gaps around a Lithuanian record:**
 - **`vies-vat-validation`** - JAR has no VAT/PVM, so validate the Lithuanian VAT number here to fill that gap.
 - **`gleif-lei-lookup`** - resolve the entity's global LEI and cross-border parent/child structure, then come back to JAR for the local record.
 - **`regdata-kyc-aml`** - the full KYC/AML/KYB framework: risk scoring, PEP and adverse-media overlays, and beneficial-ownership screening (which JAR's open data does not provide).
 
-**When the entity is not Lithuanian,** route to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+**When the entity is not Lithuanian,** route to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

@@ -261,7 +261,7 @@ Or search by director name to find all companies a person is connected to:
 - Use director names for LinkedIn outreach
 - Personalization hook: Reference their financial trajectory or recent director appointments
 
-**Important**: Societe.com is keyless - no proxy and no API key are needed. There is no `proxyConfiguration` field in its input schema.
+**Important**: Societe.com is keyless - nothing to configure. There is no `proxyConfiguration` field in its input schema.
 
 ---
 
@@ -402,14 +402,9 @@ curl -X POST "https://api.apify.com/v2/acts/regdata~krs-fullnames-scraper/runs?t
 curl "https://api.apify.com/v2/datasets/<DATASET_ID>/items?token=$APIFY_TOKEN&format=json"
 ```
 
-### Proxy Notes
+### Setup Notes
 
-None of these actors need a proxy or an API key from you. Access is handled inside each actor and is already in the per-result price. Do not pass a `proxyConfiguration` - it is not in their input schemas.
-
-- **WKO and KRS Board**: Plain HTTP, no proxy, no key.
-- **Spain Company Directory**: No proxy, no key. You configure nothing.
-- **Societe.com**: Keyless, no proxy needed.
-- **BORME**: Downloads PDFs directly from boe.es - no proxy needed.
+None of these actors need any setup beyond your Apify token - no API key, no extra settings, and everything the run needs is in the per-result price. Do not pass a `proxyConfiguration` - it is not in their input schemas.
 
 ---
 

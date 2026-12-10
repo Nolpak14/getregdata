@@ -177,7 +177,7 @@ If not set, tell the user:
 
 ### IMPORTANT: What Happens When a KW Cannot Be Read
 
-The EKW actor connects to the Polish Ministry of Justice portal (ekw.ms.gov.pl). It is **keyless - no proxy and no API key are needed**, and the user configures nothing.
+The EKW actor connects to the Polish Ministry of Justice portal (ekw.ms.gov.pl). It is **keyless** - the user configures nothing.
 
 The portal is a live government service and can be slow, under maintenance, or transiently unavailable. When that happens, the actor does **not** guess and does **not** hand you a half-read register:
 
@@ -185,7 +185,7 @@ The portal is a live government service and can be slow, under maintenance, or t
 - It is listed in the run's `ERRORS` key-value record and named in the run's status message.
 - So if you asked for 10 KW numbers and got 8 rows, **2 were not read** - check the status message and the `ERRORS` record for which ones, and re-run them. Do not treat the 2 missing KWs as "nothing found".
 
-An empty or missing result is therefore never a silent proxy failure - it is either a KW the register does not have, or a read the actor explicitly refused to bill you for. Never read a withheld KW as "no mortgage" or "no encumbrances".
+An empty or missing result is therefore never a silent failure - it is either a KW the register does not have, or a read the actor explicitly refused to bill you for. Never read a withheld KW as "no mortgage" or "no encumbrances".
 
 ### Actor Reference
 

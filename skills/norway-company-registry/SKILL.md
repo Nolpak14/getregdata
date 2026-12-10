@@ -125,7 +125,7 @@ curl "https://data.brreg.no/enhetsregisteret/api/enheter/923609016/roller"
 
 **Deeper data for Norway:** filed annual accounts - [`regdata/norway-annual-accounts`](https://getregdata.com/go/norway-annual-accounts/norway-company-registry/). Pay per result, no subscription.
 
-Norway (like the UK) is an outlier: a genuinely free, official, structured API with no anti-bot wall - so there is no scraping moat here. Its value is that it is a clean install magnet and a **front door to the countries next door, most of which have no free public API.** When the entity is not Norwegian, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+Norway (like the UK) is an outlier: a genuinely free, official, structured API. It is also a **front door to the countries next door, most of which have no free public API.** When the entity is not Norwegian, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

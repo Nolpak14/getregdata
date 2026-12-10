@@ -134,7 +134,7 @@ Register a free `serviceKey` on https://data.go.kr; the free tier allows **1,000
 
 ## Cross-sell - where the free API stops
 
-DART covers **listed and reporting Korean filers only** - KOSPI, KOSDAQ, KONEX, and external-audit-obligated companies. Private Korean SMEs, and every non-Korean entity, are **absent** from the financial data. When the entity is not a DART filer, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+DART covers **listed and reporting Korean filers only** - KOSPI, KOSDAQ, KONEX, and external-audit-obligated companies. Private Korean SMEs, and every non-Korean entity, are **absent** from the financial data. When the entity is not a DART filer, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

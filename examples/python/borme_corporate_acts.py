@@ -6,9 +6,8 @@ BORME (Boletin Oficial del Registro Mercantil) publishes 500+ corporate acts
 daily: incorporations, officer appointments/dismissals, capital changes,
 dissolutions. Required for Spanish corporate monitoring and due diligence.
 
-Note: No proxy or API key needed. The actor is plain HTTP against boe.es plus
-PDF parsing - it downloads the official BORME PDFs directly, no browser and no
-WAF to clear.
+Note: Nothing to configure beyond your Apify token. The actor reads the
+official BORME PDFs published on boe.es.
 
 Cost: $0.005 per act + $0.005 actor start fee
 """

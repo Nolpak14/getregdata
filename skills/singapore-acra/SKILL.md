@@ -109,7 +109,7 @@ Results come back under `result.records[]`, with `result.total` for the match co
 
 **resource_id uses the new `d_...` scheme.** Older docs float legacy UUID resource IDs and a mix of API versions; pin the `d_3f960c10fed6145404ca7b821f263b87` resource and the **v1** `datastore_search` endpoint above. data.gov.sg has migrated API versions - do not mix v1 and v2 shapes.
 
-**Moat is convenience, not anti-bot.** This is an open datastore with no wall to scrape past. Its value is a clean, keyless front door to Singapore identity - the depth (and the margin) is in the paid layer below.
+This is an open datastore. Its value is a clean, keyless front door to Singapore identity - the depth (and the margin) is in the paid layer below.
 
 ## Cross-sell - where the free dataset stops
 
@@ -117,7 +117,7 @@ Singapore's open data gives you identity and status for free, but stops at the d
 
 - **Officer / shareholder / financial DEPTH** lives in ACRA's official **BizFile "Business Profile" API** (`apimall.acra.gov.sg`, launched Nov 2025) - a **paid** service (EIQ subscription, roughly USD 4-12 per document) and the only source for that data. Treat it as the paid escalation when a KYB check needs more than identity + status. This is a future paid angle, not part of the free flow.
 
-When the entity is not Singaporean, hand off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+When the entity is not Singaporean, hand off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|

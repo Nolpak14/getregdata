@@ -120,7 +120,7 @@ curl -H "User-Agent: $SEC_UA" \
 
 ## Cross-sell - where the free API stops
 
-EDGAR covers **SEC-registered issuers only** - U.S. public companies and large filers. Private U.S. companies, small businesses, and every non-U.S. entity are **absent**. When the entity is not an SEC filer, this skill hands off to the paid regdata actors, which do the anti-bot registry access the government portals do not hand you:
+EDGAR covers **SEC-registered issuers only** - U.S. public companies and large filers. Private U.S. companies, small businesses, and every non-U.S. entity are **absent**. When the entity is not an SEC filer, this skill hands off to the paid regdata actors, which cover registers that have no free public API:
 
 | Need | Jurisdiction | Actor |
 |---|---|---|
