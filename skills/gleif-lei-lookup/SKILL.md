@@ -87,7 +87,7 @@ curl -H 'User-Agent: getregdata-skill' \
    GET /lei-records/{lei}/direct-children     (map subsidiaries)
 
 4. Hand off to the national source using registeredAs + country
-   -> pull beneficial owners / directors / financials from the right paid actor (see cross-sell)
+   -> pull beneficial owners / directors / financials from that country's register
 ```
 
 ## Output interpretation

@@ -87,7 +87,7 @@ Coverage: the 27 member states, plus `XI` for Northern Ireland and `EL` for Gree
 
 3. Route to the full record using the countryCode
    -> pull directors / beneficial owners / financials from the right national source
-      (free skill where one exists, paid actor otherwise - see cross-sell)
+      (the matching national skill where one exists)
 ```
 
 ## Output interpretation

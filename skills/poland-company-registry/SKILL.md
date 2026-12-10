@@ -118,7 +118,7 @@ Account numbers are 26 digits, no `PL` prefix and no spaces. NIP is 10 digits wi
    GET wl /check/nip/{nip}/bank-account/{account}?date={today}
    -> accountAssigned must be TAK
 
-4. Flag for a deeper paid check
+4. Flag for a deeper check
    -> statusVat not "Czynny", a dzial6 liquidation/bankruptcy entry, a missing or late
       financial statement, or a board you need to name or screen
 ```

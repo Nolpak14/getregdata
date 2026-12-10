@@ -97,9 +97,9 @@ Send search bodies as UTF-8. Some Windows shells mangle Czech diacritics in inli
    -> statutarniOrgany[].clenoveOrganu[] without datumVymazu = current members
    -> akcionari, zakladniKapital
 
-4. Flag for a paid check
+4. Flag for a deeper check
    -> no recent accounts on file, a distressed sector, or a large exposure:
-      read the filed accounts and screen ISIR (see cross-sell)
+      read the filed accounts and screen ISIR
 ```
 
 ## Output interpretation
