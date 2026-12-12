@@ -11,7 +11,7 @@ metadata:
     - financials
     - xbrl
     - filings
-    - 10-k
+    - "10-k"
     - cik
     - kyb
     - due-diligence
