@@ -1720,7 +1720,7 @@ export const ACTORS = [
     "slug": "italy-registro-imprese-scraper",
     "tool": "regdata_italy_registro_imprese",
     "title": "Italy Registro Imprese Scraper - Company Data & PEC",
-    "description": "Search Italy's official Registro Imprese (InfoCamere) by company name and extract free-tier company data: name, registered office, PEC (certified email), legal form, ATECO activity and business description. No official API - structured JSON.",
+    "description": "Look up Italian companies by name or VAT (Partita IVA) in Registro Imprese / Camera di Commercio data: legal name, REA, legal form, ATECO activity, registered office, share capital, revenue and profit (where filed, with the revenue year), employees, PEC (certified email) and SDI e-invoicing code. No official API - structured JSON.",
     "inputSchema": {
       "type": "object",
       "properties": {
