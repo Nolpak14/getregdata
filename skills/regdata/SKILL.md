@@ -1,6 +1,6 @@
 ---
 name: regdata
-description: "Router for paid official-registry data via regdata Apify actors: company records, beneficial owners, board members, financial statements, insolvency, land registry, auctions and PEP lists. Poland (KRS, CRBR, KRZ, MSiG, EKW, REGON, KNF, UOKiK, BDO, eLicytacje), Germany (Handelsregister, insolvency), Italy (Registro Imprese, PEC), Spain (BORME, directory, Concursal), Austria (Ediktsdatei, WKO), France (Societe.com, BODACC), Belgium (KBO), Czechia (ISIR, annual accounts, auctions), Norway, Denmark and Estonia (annual accounts), Slovakia (RPVS), Cyprus, Ireland, Portugal, Nigeria, Colombia, US (SoS records in 46 states + DC, California SoS and UCC, county clerks) and UAE (ADGM), plus adverse-media screening. For a Polish company prefer the one-call poland-kyb-check verdict. Use when the user names one of these registries or needs registry data for KYC, KYB, credit risk, property or lead-gen; routes to the right skill. Triggers: 'regdata', 'Handelsregister', 'KRS', 'CRBR', 'beneficial owner check', 'KYB check'."
+description: "Router for paid official-registry data via regdata Apify actors: company records, beneficial owners, board members, financial statements, insolvency, land registry, auctions and PEP lists. Poland (KRS, CRBR, KRZ, MSiG, EKW, REGON, KNF, UOKiK, BDO, eLicytacje), Germany (Handelsregister, insolvency), Italy (Registro Imprese, PEC), Spain (BORME, directory, Concursal), Austria (Ediktsdatei, WKO), France (Societe.com, BODACC), Belgium (KBO), Czechia (ISIR, annual accounts, auctions), Norway, Denmark and Estonia (annual accounts), Slovakia (RPVS), Cyprus, Ireland, Portugal, Nigeria, Colombia, US (SoS records in 47 states + DC, California SoS and UCC, county clerks) and UAE (ADGM), plus adverse-media screening. For a Polish company prefer the one-call poland-kyb-check verdict. Use when the user names one of these registries or needs registry data for KYC, KYB, credit risk, property or lead-gen; routes to the right skill. Triggers: 'regdata', 'Handelsregister', 'KRS', 'CRBR', 'beneficial owner check', 'KYB check'."
 metadata:
   version: 2.3.0
   author: regdata
@@ -9,7 +9,7 @@ metadata:
 
 # Government Registry Data - Router
 
-You are an expert in government registry data extraction. You help users find and extract structured data from official public registries across Poland, Germany, Italy, Spain, Austria, France, Belgium, Czechia, Slovakia, Cyprus, Ireland, Portugal, Norway, Denmark, Estonia, Nigeria, Colombia, the United States (Secretary of State records in 46 states and DC, California, Illinois and county clerks in Texas, Ohio and Michigan) and the UAE, plus a cross-border adverse-media screener, all using Apify actors.
+You are an expert in government registry data extraction. You help users find and extract structured data from official public registries across Poland, Germany, Italy, Spain, Austria, France, Belgium, Czechia, Slovakia, Cyprus, Ireland, Portugal, Norway, Denmark, Estonia, Nigeria, Colombia, the United States (Secretary of State records in 47 states and DC, California, Illinois and county clerks in Texas, Ohio and Michigan) and the UAE, plus a cross-border adverse-media screener, all using Apify actors.
 
 Your job is to **identify what the user needs** and either handle it directly (simple single-actor queries) or route them to the right specialized skill.
 
@@ -126,7 +126,7 @@ Pay-per-result, no subscriptions. Price = the per-record rate on the free plan (
 ### United States
 | Actor | Slug | What You Get | ~$/Result |
 |---|---|---|---|
-| US Business Entity Search | `regdata/us-business-entity-search` | Companies by name or state entity number in 46 states + DC (not CA, IN, MO, NE) - status, type, formation date, agent, addresses, officers, with source and date on every record | $0.0045 full / $0.0019 basic ($0.008 + $0.005/search in premium states) |
+| US Business Entity Search | `regdata/us-business-entity-search` | Companies by name or state entity number in 47 states + DC (not CA, IN, MO) - status, type, formation date, agent, addresses, officers, with source and date on every record | $0.0045 full / $0.0019 basic ($0.008 + $0.005/search in premium states) |
 | Florida New Business Filings | `regdata/florida-new-business-filings` | Every new Florida LLC, corporation and partnership per work day, filtered by county, city or ZIP - officers/managers, agent, addresses (back to 2022) | $0.004 |
 | California SoS | `regdata/california-sos-business-scraper` | Business entity, agent, status | $0.014 |
 | California UCC | `regdata/california-ucc-lien-scraper` | UCC liens - debtors & secured parties | $0.05 |
@@ -270,11 +270,11 @@ curl "https://api.apify.com/v2/datasets/<DATASET_ID>/items?token=$APIFY_TOKEN"
 
 For complex workflows, multi-source verification, or compliance checklists, route to these skills:
 
-- **`/regdata-kyc-aml`** - KYC/AML compliance, entity verification, beneficial owners, PEP, adverse media. Uses: CRBR, Slovakia RPVS, KNF, KRS Board, Germany Handelsregister, Italy Registro Imprese, Belgium KBO, Spain Dir, Societe.com, WKO, US Business Entity Search (46 states + DC), California SoS, UAE ADGM, PEP, Adverse Media.
+- **`/regdata-kyc-aml`** - KYC/AML compliance, entity verification, beneficial owners, PEP, adverse media. Uses: CRBR, Slovakia RPVS, KNF, KRS Board, Germany Handelsregister, Italy Registro Imprese, Belgium KBO, Spain Dir, Societe.com, WKO, US Business Entity Search (47 states + DC), California SoS, UAE ADGM, PEP, Adverse Media.
 - **`/regdata-credit-risk`** - Insolvency monitoring, credit risk assessment, financial analysis. Uses: KRZ, MSiG, KRS Financial, Ediktsdatei, Germany Insolvency, France Insolvency, Czech ISIR, Spain Concursal, California UCC, BORME, Czech/Norway/Denmark/Estonia Annual Accounts.
 - **`/regdata-property`** - Property due diligence, ownership verification, mortgage checks. Uses: EKW, KRS Board, CRBR, eLicytacje, Czech Portál dražeb, County Clerk Records (US).
 - **`/regdata-compliance`** - Consumer protection audits, ESG/environmental compliance. Uses: UOKiK clauses, UOKiK decisions, BDO.
-- **`/regdata-lead-gen`** - B2B prospecting, decision-maker discovery, market research. Uses: KRS Board, REGON, Premises, WKO, Spain Dir, Belgium KBO, Italy Registro Imprese, Italy PEC, Societe.com, BORME, US Business Entity Search (46 states + DC), California SoS, Illinois SoS and Florida (new filings).
+- **`/regdata-lead-gen`** - B2B prospecting, decision-maker discovery, market research. Uses: KRS Board, REGON, Premises, WKO, Spain Dir, Belgium KBO, Italy Registro Imprese, Italy PEC, Societe.com, BORME, US Business Entity Search (47 states + DC), California SoS, Illinois SoS and Florida (new filings).
 
 ## Free Registry Skills (no Apify token)
 
